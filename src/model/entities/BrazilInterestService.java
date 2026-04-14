@@ -1,6 +1,6 @@
 package model.entities;
 
-public class BrazilInterestService {
+public class BrazilInterestService implements InterestService{
     private Double interestRate;
 
     public BrazilInterestService() {}
@@ -9,6 +9,7 @@ public class BrazilInterestService {
         this.interestRate = interestRate;
     }
 
+    @Override
     public Double getInterestRate() {
         return interestRate;
     }
@@ -17,7 +18,8 @@ public class BrazilInterestService {
         this.interestRate = interestRate;
     }
 
+    @Override
     public Double payment(double amount, int months) {
-        return amount * Math.pow(1.02, months);
+        return amount * Math.pow(1.0 + interestRate / 100.0, months);
     }
 }
